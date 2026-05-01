@@ -1,11 +1,9 @@
-FROM node:20-slim
+# Get the k6 binary from the official image
+FROM grafana/k6:latest AS k6-bin
 
-# Install dependencies and k6
-RUN apt-get update && apt-get install -y wget ca-certificates && \
-    wget -q https://dl.k6.io/gh/deb/k6-latest-amd64.deb && \
-    dpkg -i k6-latest-amd64.deb && \
-    rm k6-latest-amd64.deb && \
-    apt-get clean && rm -rf /var/lib/apt/lists/*
+FROM node:20-slim
+# Copy the k6 binary to the Node image
+COPY --from=k6-bin /usr/bin/k6 /usr/bin/k6
 
 WORKDIR /app
 
