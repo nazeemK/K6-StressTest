@@ -1,0 +1,8 @@
+{
+  "name": "k6-stress",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "ui": "node server.js"
+  }
+}
